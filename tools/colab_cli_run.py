@@ -121,7 +121,8 @@ def run(run_id: str, *, authorize_import: bool = False, keep_session: bool = Fal
     remote_run = f"{REMOTE_BASE}/{HANDOFF_ROOT_NAME}/{run_id}"
     local_run = handoff_root / run_id
 
-    def colab(*args: str, timeout: float = 600, check: bool = True, quiet: bool = False):
+    # Small steps get 3 minutes: a lost kernel connection hangs `colab exec` instead of failing.
+    def colab(*args: str, timeout: float = 180, check: bool = True, quiet: bool = False):
         done = runner([*cli, *args], capture_output=quiet, text=True, timeout=timeout)
         if check and done.returncode != 0:
             raise ColabRunError(f"colab {args[0]} exited {done.returncode}")
