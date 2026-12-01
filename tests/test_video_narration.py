@@ -119,10 +119,11 @@ def test_layout_moves_the_mascot(tmp_path):
 
     plan = MockScenePlannerProvider().generate({"script": build_script()})
     xs = {}
-    for layout in ("left", "center", "right"):
+    for layout in ("left", "right"):
         spec = translate_scene_plan(plan, layout=layout).to_dict()
         xs[layout] = next(e["transform"]["x"] for sc in spec["scenes"] for e in sc["elements"] if e["id"] == "mascot")
-    assert xs["left"] < xs["center"] < xs["right"]
+    # Images center their subject, so the mascot must stay off the middle third.
+    assert xs["left"] < 1 / 3 and 2 / 3 < xs["right"] < 0.8
 
 
 def test_word_timeline_drops_timed_punctuation():

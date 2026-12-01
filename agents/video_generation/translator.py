@@ -93,13 +93,14 @@ CAMERA_MOTION_TABLE: tuple[tuple[tuple[str, ...], tuple[dict, ...]], ...] = (
 
 DEFAULT_CAMERA_MOTION: tuple[dict, ...] = ({"type": "zoom", "from": 1.0, "to": 1.04},)
 
-MASCOT_POSITION = {"x": 0.5, "y": 0.7, "scale": 0.45}
 # Per-video mascot placements; Stage 5 picks one per run so videos do not share one layout.
+# No "center": scene images put their subject in the middle, and a centered mascot hid it.
+# Right stays left of x~0.87, where the Shorts like/comment buttons sit.
 MASCOT_LAYOUTS = {
-    "center": MASCOT_POSITION,
-    "left": {"x": 0.27, "y": 0.72, "scale": 0.4},
-    "right": {"x": 0.73, "y": 0.72, "scale": 0.4},
+    "left": {"x": 0.22, "y": 0.74, "scale": 0.38},
+    "right": {"x": 0.75, "y": 0.74, "scale": 0.38},
 }
+MASCOT_POSITION = MASCOT_LAYOUTS["left"]
 MAIN_VISUAL_POSITION = {"x": 0.5, "y": 0.45, "scale": 1.0}
 SECONDARY_POSITION = {"x": 0.5, "y": 0.32, "scale": 0.6}
 TEXT_POSITION = {"x": 0.5, "y": 0.16, "scale": 1.0}
@@ -197,7 +198,7 @@ def translate_scene(
     order: int | None = None,
     raw: dict | None = None,
     text_overrides: dict[str, str] | None = None,
-    layout: str = "center",
+    layout: str = "left",
 ) -> SceneRenderSpec:
     """Translate one scene into a generic, renderable scene spec."""
     raw = dict(raw or {})
@@ -338,7 +339,7 @@ def translate_scene_plan(
     run_id: str | None = None,
     background: tuple[int, int, int] = DEFAULT_BACKGROUND,
     text_overrides: dict[str, str] | None = None,
-    layout: str = "center",
+    layout: str = "left",
 ) -> RenderSpec:
     """Translate a full ``ScenePlan`` (or its raw dict) into a ``RenderSpec``.
 
